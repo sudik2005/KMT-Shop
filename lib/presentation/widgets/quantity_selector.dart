@@ -17,9 +17,9 @@ class QuantitySelector extends StatelessWidget {
     return Container(
       height: 48,
       decoration: BoxDecoration(
-        color: const Color(0xFFFFE9E2).withOpacity(0.6),
+        color: const Color(0xFF1E1E28).withOpacity(0.8),
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: Colors.white.withOpacity(0.6), width: 1.2),
+        border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.35), width: 1.0),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -27,8 +27,8 @@ class QuantitySelector extends StatelessWidget {
           IconButton(
             icon: const Icon(Icons.remove_rounded, size: 18),
             color: quantity > minQuantity
-                ? const Color(0xFF2B2430)
-                : const Color(0xFF8C7167),
+                ? const Color(0xFFD4AF37)
+                : const Color(0xFF6B6B78),
             onPressed: quantity > minQuantity
                 ? () => onChanged(quantity - 1)
                 : null,
@@ -47,14 +47,14 @@ class QuantitySelector extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                 ),
               ),
             ),
           ),
           IconButton(
             icon: const Icon(Icons.add_rounded, size: 18),
-            color: const Color(0xFF2B2430),
+            color: const Color(0xFFD4AF37),
             onPressed: () => onChanged(quantity + 1),
             constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
             padding: EdgeInsets.zero,

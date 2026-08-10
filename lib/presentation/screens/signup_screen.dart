@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_provider.dart';
 import '../widgets/liquid_glass_container.dart';
+import '../widgets/liquid_toast.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
@@ -56,28 +57,20 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         });
 
         if (success) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(
-                  '🎉 Account created successfully! Welcome ${_fullNameController.text.trim()}.'),
-              backgroundColor: const Color(0xFF13401F),
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
+          LiquidToast.show(
+            context,
+            title: 'ACCOUNT CREATED',
+            message: 'Welcome ${_fullNameController.text.trim()}!',
+            icon: Icons.check_circle_rounded,
           );
           Navigator.of(context).pop();
         } else {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: const Text('Registration failed. Please try again.'),
-              backgroundColor: const Color(0xFFBA1A1A),
-              behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
-              ),
-            ),
+          LiquidToast.show(
+            context,
+            title: 'REGISTRATION FAILED',
+            message: 'Registration failed. Please try again.',
+            icon: Icons.error_outline_rounded,
+            iconColor: const Color(0xFFFF6B6B),
           );
         }
       }
@@ -92,9 +85,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -113,7 +106,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               child: const Center(
                 child: Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                   size: 18,
                 ),
               ),
@@ -122,7 +115,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           title: const Text(
             'Sign Up',
             style: TextStyle(
-              color: Color(0xFF2B2430),
+              color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -148,16 +141,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             height: 120,
                             decoration: BoxDecoration(
                               shape: BoxShape.circle,
-                              color: const Color(0xFFFFB781).withOpacity(0.3),
+                              color: const Color(0xFFD4AF37).withOpacity(0.15),
                             ),
                           ),
-                          LiquidGlassContainer(
+                          const LiquidGlassContainer(
                             borderRadius: 28,
-                            padding: const EdgeInsets.all(18),
-                            child: const Icon(
+                            padding: EdgeInsets.all(18),
+                            child: Icon(
                               Icons.person_add_rounded,
                               size: 38,
-                              color: Color(0xFFFF7A3C),
+                              color: Color(0xFFD4AF37),
                             ),
                           ),
                         ],
@@ -169,17 +162,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2B2430),
+                        color: Colors.white,
                         letterSpacing: -0.5,
                       ),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 4),
                     const Text(
-                      'Join KMT Shop to explore sculpted objects',
+                      'Join KMT Shop to explore high fashion & luxury objects',
                       style: TextStyle(
                         fontSize: 14,
-                        color: Color(0xFF6B6570),
+                        color: Color(0xFF9E9EA8),
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -191,7 +184,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF584239),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -204,13 +197,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: const InputDecoration(
                           hintText: 'Kidus Morrison',
+                          hintStyle: TextStyle(color: Color(0xFF8C8C9A)),
                           prefixIcon: Icon(
                             Icons.person_outline_rounded,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                             size: 20,
                           ),
                           border: InputBorder.none,
@@ -231,7 +225,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF584239),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -245,13 +239,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: const InputDecoration(
                           hintText: 'kidus@example.com',
+                          hintStyle: TextStyle(color: Color(0xFF8C8C9A)),
                           prefixIcon: Icon(
                             Icons.email_outlined,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                             size: 20,
                           ),
                           border: InputBorder.none,
@@ -275,7 +270,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF584239),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -288,13 +283,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: const InputDecoration(
                           hintText: 'Kidus',
+                          hintStyle: TextStyle(color: Color(0xFF8C8C9A)),
                           prefixIcon: Icon(
                             Icons.alternate_email_rounded,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                             size: 20,
                           ),
                           border: InputBorder.none,
@@ -315,7 +311,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF584239),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -329,13 +325,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: InputDecoration(
                           hintText: 'At least 6 characters',
+                          hintStyle: const TextStyle(color: Color(0xFF8C8C9A)),
                           prefixIcon: const Icon(
                             Icons.lock_outline_rounded,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -343,7 +340,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               _obscurePassword
                                   ? Icons.visibility_off_outlined
                                   : Icons.visibility_outlined,
-                              color: const Color(0xFF6B6570),
+                              color: const Color(0xFF8C8C9A),
                               size: 20,
                             ),
                             onPressed: () {
@@ -373,7 +370,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF584239),
+                        color: Colors.white,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -387,13 +384,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: InputDecoration(
                           hintText: 'Re-enter your password',
+                          hintStyle: const TextStyle(color: Color(0xFF8C8C9A)),
                           prefixIcon: const Icon(
                             Icons.lock_outline_rounded,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                             size: 20,
                           ),
                           suffixIcon: IconButton(
@@ -401,7 +399,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               _obscureConfirmPassword
                                   ? Icons.visibility_off_outlined
                                   : Icons.visibility_outlined,
-                              color: const Color(0xFF6B6570),
+                              color: const Color(0xFF8C8C9A),
                               size: 20,
                             ),
                             onPressed: () {
@@ -426,18 +424,18 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     ),
                     const SizedBox(height: 24),
 
-                    // Orange Gemstone Submit Button
+                    // Gold Luxury Create Account Button
                     SizedBox(
                       height: 52,
                       child: ElevatedButton(
                         onPressed: _isLoading ? null : _submitSignup,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF7A3C),
-                          foregroundColor: Colors.white,
+                          backgroundColor: const Color(0xFFD4AF37),
+                          foregroundColor: const Color(0xFF0F0F14),
                           disabledBackgroundColor:
-                              const Color(0xFFFF7A3C).withOpacity(0.5),
+                              const Color(0xFFD4AF37).withOpacity(0.5),
                           elevation: 8,
-                          shadowColor: const Color(0xFFFF7A3C).withOpacity(0.4),
+                          shadowColor: const Color(0xFFD4AF37).withOpacity(0.4),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(30),
                           ),
@@ -448,7 +446,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: Colors.white,
+                                  color: Color(0xFF0F0F14),
                                 ),
                               )
                             : const Text(
@@ -470,7 +468,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           'Already have an account? ',
                           style: TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFF9E9EA8),
                           ),
                         ),
                         GestureDetector(
@@ -480,7 +478,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFFF7A3C),
+                              color: Color(0xFFD4AF37),
                             ),
                           ),
                         ),

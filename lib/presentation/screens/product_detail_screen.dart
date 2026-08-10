@@ -44,9 +44,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -65,7 +65,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
               child: const Center(
                 child: Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                   size: 18,
                 ),
               ),
@@ -74,7 +74,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           title: const Text(
             'Product Details',
             style: TextStyle(
-              color: Color(0xFF2B2430),
+              color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -92,7 +92,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                 },
                 child: const Icon(
                   Icons.shopping_bag_outlined,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                   size: 22,
                 ),
               ),
@@ -128,13 +128,13 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                     placeholder: (context, url) => const Center(
                                       child: CircularProgressIndicator(
                                         strokeWidth: 2,
-                                        color: Color(0xFFFF7A3C),
+                                        color: Color(0xFFD4AF37),
                                       ),
                                     ),
                                     errorWidget: (context, url, error) => const Icon(
                                       Icons.broken_image_rounded,
                                       size: 60,
-                                      color: Color(0xFF8C7167),
+                                      color: Color(0xFF8C8C9A),
                                     ),
                                   ),
                                 ),
@@ -158,8 +158,8 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                             ? Icons.favorite_rounded
                                             : Icons.favorite_border_rounded,
                                         color: _isFavorite
-                                            ? const Color(0xFFFF7A3C)
-                                            : const Color(0xFF6B6570),
+                                            ? const Color(0xFFD4AF37)
+                                            : const Color(0xFF9E9EA8),
                                         size: 20,
                                       ),
                                     ),
@@ -177,7 +177,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                       },
                                       child: const Icon(
                                         Icons.share_outlined,
-                                        color: Color(0xFF6B6570),
+                                        color: Color(0xFF9E9EA8),
                                         size: 20,
                                       ),
                                     ),
@@ -192,17 +192,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 14, vertical: 6),
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFE3EFFB).withOpacity(0.85),
+                                    color: const Color(0xFF1E1E28),
                                     borderRadius: BorderRadius.circular(20),
                                     border: Border.all(
-                                        color: Colors.white.withOpacity(0.7)),
+                                        color: const Color(0xFFD4AF37).withOpacity(0.4)),
                                   ),
                                   child: Text(
                                     product.category.toUpperCase(),
                                     style: const TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF13401F),
+                                      color: Color(0xFFD4AF37),
                                       letterSpacing: 1.0,
                                     ),
                                   ),
@@ -225,7 +225,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                               style: const TextStyle(
                                 fontSize: 22,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF2B2430),
+                                color: Colors.white,
                                 height: 1.25,
                               ),
                             ),
@@ -239,14 +239,14 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                 style: const TextStyle(
                                   fontSize: 26,
                                   fontWeight: FontWeight.w900,
-                                  color: Color(0xFFFF7A3C),
+                                  color: Color(0xFFD4AF37),
                                 ),
                               ),
                               const Text(
                                 'In Stock',
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Color(0xFF6B6570),
+                                  color: Color(0xFF9E9EA8),
                                 ),
                               ),
                             ],
@@ -268,7 +268,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                         ? Icons.star_half_rounded
                                         : Icons.star_outline_rounded),
                                 size: 18,
-                                color: const Color(0xFFFF7A3C),
+                                color: const Color(0xFFD4AF37),
                               );
                             }),
                           ),
@@ -278,7 +278,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFF2B2430),
+                              color: Colors.white,
                             ),
                           ),
                           const SizedBox(width: 4),
@@ -286,7 +286,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                             '(${product.rating.count} Reviews)',
                             style: const TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF6B6570),
+                              color: Color(0xFF9E9EA8),
                               decoration: TextDecoration.underline,
                             ),
                           ),
@@ -296,17 +296,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 4),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF7DAC81).withOpacity(0.2),
+                                color: const Color(0xFFD4AF37).withOpacity(0.18),
                                 borderRadius: BorderRadius.circular(16),
                                 border: Border.all(
-                                    color: const Color(0xFF7DAC81).withOpacity(0.5)),
+                                    color: const Color(0xFFD4AF37).withOpacity(0.5)),
                               ),
                               child: Text(
                                 '$quantityInCart in cart',
                                 style: const TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF13401F),
+                                  color: Color(0xFFD4AF37),
                                 ),
                               ),
                             ),
@@ -320,7 +320,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                           letterSpacing: 1.2,
                         ),
                       ),
@@ -329,7 +329,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         product.description,
                         style: const TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF6B6570),
+                          color: Color(0xFF9E9EA8),
                           height: 1.5,
                         ),
                       ),
@@ -341,7 +341,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                           letterSpacing: 1.2,
                         ),
                       ),
@@ -375,9 +375,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                           children: [
                             _buildColorOption(0, Colors.white, 'Pearl White'),
                             const SizedBox(width: 12),
-                            _buildColorOption(1, const Color(0xFF3B2D28), 'Obsidian'),
+                            _buildColorOption(1, const Color(0xFF1A1A24), 'Obsidian'),
                             const SizedBox(width: 12),
-                            _buildColorOption(2, const Color(0xFFFF7A3C), 'Sunrise Orange'),
+                            _buildColorOption(2, const Color(0xFFD4AF37), 'Subtle Gold'),
                           ],
                         ),
                       const SizedBox(height: 24),
@@ -398,9 +398,9 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         colors: [
-                          const Color(0xFFFFF8F6).withOpacity(0.0),
-                          const Color(0xFFFFF8F6).withOpacity(0.9),
-                          const Color(0xFFFFF8F6),
+                          const Color(0xFF0A0A0E).withOpacity(0.0),
+                          const Color(0xFF0A0A0E).withOpacity(0.9),
+                          const Color(0xFF0A0A0E),
                         ],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
@@ -419,7 +419,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                         ),
                         const SizedBox(width: 14),
 
-                        // Orange Gemstone Add to Cart Button
+                        // Gold Luxury Add to Cart Button
                         Expanded(
                           child: SizedBox(
                             height: 52,
@@ -455,10 +455,10 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                                 ),
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFFF7A3C),
-                                foregroundColor: Colors.white,
+                                backgroundColor: const Color(0xFFD4AF37),
+                                foregroundColor: const Color(0xFF0F0F14),
                                 elevation: 8,
-                                shadowColor: const Color(0xFFFF7A3C).withOpacity(0.4),
+                                shadowColor: const Color(0xFFD4AF37).withOpacity(0.4),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),
@@ -499,14 +499,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         borderRadius: 16,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         color: isSelected
-            ? const Color(0xFFFF7A3C)
-            : Colors.white.withOpacity(0.5),
+            ? const Color(0xFFD4AF37)
+            : const Color(0xFF1E1E28).withOpacity(0.7),
+        border: Border.all(
+          color: isSelected ? const Color(0xFFD4AF37) : const Color(0xFFD4AF37).withOpacity(0.3),
+        ),
         child: Text(
           sizeLabel,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.white : const Color(0xFF2B2430),
+            color: isSelected ? const Color(0xFF0F0F14) : Colors.white,
           ),
         ),
       ),
@@ -526,14 +529,17 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         borderRadius: 16,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         color: isSelected
-            ? const Color(0xFFFF7A3C)
-            : Colors.white.withOpacity(0.5),
+            ? const Color(0xFFD4AF37)
+            : const Color(0xFF1E1E28).withOpacity(0.7),
+        border: Border.all(
+          color: isSelected ? const Color(0xFFD4AF37) : const Color(0xFFD4AF37).withOpacity(0.3),
+        ),
         child: Text(
           label,
           style: TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.white : const Color(0xFF2B2430),
+            color: isSelected ? const Color(0xFF0F0F14) : Colors.white,
           ),
         ),
       ),
@@ -556,7 +562,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(
-            color: isSelected ? const Color(0xFFFF7A3C) : Colors.transparent,
+            color: isSelected ? const Color(0xFFD4AF37) : Colors.transparent,
             width: 2,
           ),
         ),
@@ -564,12 +570,12 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
           decoration: BoxDecoration(
             color: color,
             shape: BoxShape.circle,
-            border: Border.all(color: Colors.black.withOpacity(0.1)),
-            boxShadow: const [
+            border: Border.all(color: Colors.white24),
+            boxShadow: [
               BoxShadow(
-                color: Color(0x14000000),
+                color: Colors.black.withOpacity(0.3),
                 blurRadius: 4,
-                offset: Offset(0, 2),
+                offset: const Offset(0, 2),
               ),
             ],
           ),
@@ -582,24 +588,24 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
     final cat = category.toLowerCase();
 
     if (cat.contains('clothing')) {
-      return Row(
+      return const Row(
         children: [
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.checkroom_rounded,
-                      color: Color(0xFFFF7A3C), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'Premium Fit',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -607,30 +613,30 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     'Tailored for comfort.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.local_laundry_service_rounded,
-                      color: Color(0xFF7DAC81), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'Easy Care',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -638,7 +644,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     'Machine washable fabric.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
@@ -648,24 +654,24 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         ],
       );
     } else if (cat.contains('jewelery')) {
-      return Row(
+      return const Row(
         children: [
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.diamond_rounded,
-                      color: Color(0xFFFF7A3C), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'Certified Purity',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -673,30 +679,30 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     '100% authentic craftsmanship.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.card_giftcard_rounded,
-                      color: Color(0xFF7DAC81), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'Gift Packaging',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -704,7 +710,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     'Includes collector box.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
@@ -714,24 +720,24 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
         ],
       );
     } else {
-      return Row(
+      return const Row(
         children: [
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.verified_rounded,
-                      color: Color(0xFFFF7A3C), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'Official Warranty',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -739,30 +745,30 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     '1-year manufacturer guarantee.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 12),
           Expanded(
             child: LiquidGlassContainer(
               borderRadius: 16,
-              padding: const EdgeInsets.all(14),
+              padding: EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Icon(Icons.bolt_rounded,
-                      color: Color(0xFF7DAC81), size: 22),
+                      color: Color(0xFFD4AF37), size: 22),
                   SizedBox(height: 8),
                   Text(
                     'High Performance',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   SizedBox(height: 2),
@@ -770,7 +776,7 @@ class _ProductDetailScreenState extends ConsumerState<ProductDetailScreen> {
                     'Maximum quality & durability.',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],

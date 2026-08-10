@@ -29,9 +29,9 @@ class ProductCard extends StatelessWidget {
             height: 100,
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: const Color(0xFFFFE9E2).withOpacity(0.5),
+              color: const Color(0xFF22222C),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.5)),
+              border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.25)),
             ),
             child: Hero(
               tag: 'product_image_${product.id}',
@@ -44,13 +44,13 @@ class ProductCard extends StatelessWidget {
                     height: 20,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Color(0xFFFF7A3C),
+                      color: Color(0xFFD4AF37),
                     ),
                   ),
                 ),
                 errorWidget: (context, url, error) => const Icon(
                   Icons.broken_image_rounded,
-                  color: Color(0xFF8C7167),
+                  color: Color(0xFF8C8C9A),
                   size: 32,
                 ),
               ),
@@ -69,7 +69,7 @@ class ProductCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFFFF7A3C),
+                    color: Color(0xFFD4AF37),
                     letterSpacing: 1.0,
                   ),
                   maxLines: 1,
@@ -81,7 +81,7 @@ class ProductCard extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF2B2430),
+                    color: Colors.white,
                     height: 1.2,
                   ),
                   maxLines: 1,
@@ -93,7 +93,7 @@ class ProductCard extends StatelessWidget {
                     const Icon(
                       Icons.star_rounded,
                       size: 14,
-                      color: Color(0xFFFF7A3C),
+                      color: Color(0xFFD4AF37),
                     ),
                     const SizedBox(width: 3),
                     Text(
@@ -101,14 +101,14 @@ class ProductCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF251914),
+                        color: Colors.white,
                       ),
                     ),
                     Text(
                       ' (${product.rating.count})',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6B6570),
+                        color: Color(0xFF9E9EA8),
                       ),
                     ),
                   ],
@@ -122,7 +122,7 @@ class ProductCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
-                        color: Color(0xFF2B2430),
+                        color: Colors.white,
                       ),
                     ),
                     GestureDetector(
@@ -131,11 +131,11 @@ class ProductCard extends StatelessWidget {
                         width: 34,
                         height: 34,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF7A3C),
+                          color: const Color(0xFFD4AF37),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFFFF7A3C).withOpacity(0.4),
+                              color: const Color(0xFFD4AF37).withOpacity(0.4),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
@@ -143,7 +143,7 @@ class ProductCard extends StatelessWidget {
                         ),
                         child: const Icon(
                           Icons.add_rounded,
-                          color: Colors.white,
+                          color: Color(0xFF0F0F14),
                           size: 20,
                         ),
                       ),

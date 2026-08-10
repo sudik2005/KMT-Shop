@@ -24,12 +24,14 @@ class KmtShopApp extends ConsumerWidget {
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Geist',
+        brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFFF7A3C),
-          primary: const Color(0xFFFF7A3C),
-          surface: const Color(0xFFFFF8F6),
+          brightness: Brightness.dark,
+          seedColor: const Color(0xFFD4AF37),
+          primary: const Color(0xFFD4AF37),
+          surface: const Color(0xFF0A0A0E),
         ),
-        scaffoldBackgroundColor: const Color(0xFFFFF8F6),
+        scaffoldBackgroundColor: const Color(0xFF0A0A0E),
       ),
       home: _buildHome(authState.status),
     );
@@ -69,9 +71,9 @@ class MainShellScreen extends ConsumerWidget {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -91,10 +93,14 @@ class MainShellScreen extends ConsumerWidget {
               borderRadius: 36,
               blur: 32,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              color: Colors.white.withOpacity(0.45),
+              color: const Color(0xFF161622).withOpacity(0.75),
+              border: Border.all(
+                color: const Color(0xFFD4AF37).withOpacity(0.35),
+                width: 1.0,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFFA43D00).withOpacity(0.08),
+                  color: Colors.black.withOpacity(0.5),
                   blurRadius: 32,
                   offset: const Offset(0, 8),
                 ),
@@ -162,12 +168,12 @@ class MainShellScreen extends ConsumerWidget {
         width: 44,
         height: 44,
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFFF7A3C) : Colors.transparent,
+          color: isSelected ? const Color(0xFFD4AF37) : Colors.transparent,
           shape: BoxShape.circle,
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: const Color(0xFFFF7A3C).withOpacity(0.5),
+                    color: const Color(0xFFD4AF37).withOpacity(0.45),
                     blurRadius: 12,
                     offset: const Offset(0, 4),
                   ),
@@ -176,7 +182,7 @@ class MainShellScreen extends ConsumerWidget {
         ),
         child: Icon(
           isSelected ? activeIcon : icon,
-          color: isSelected ? Colors.white : const Color(0xFF584239).withOpacity(0.6),
+          color: isSelected ? const Color(0xFF0F0F14) : const Color(0xFF8C8C9A),
           size: 22,
         ),
       ),

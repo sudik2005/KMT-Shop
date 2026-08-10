@@ -36,19 +36,19 @@ class LiquidGlassContainer extends StatelessWidget {
           child: Container(
             padding: padding,
             decoration: BoxDecoration(
-              color: color ?? Colors.white.withOpacity(0.55),
+              color: color ?? const Color(0xFF181822).withOpacity(0.70),
               borderRadius: BorderRadius.circular(borderRadius),
               border: border ??
                   Border.all(
-                    color: Colors.white.withOpacity(0.65),
-                    width: 1.2,
+                    color: const Color(0xFFD4AF37).withOpacity(0.35),
+                    width: 1.0,
                   ),
               boxShadow: boxShadow ??
-                  const [
+                  [
                     BoxShadow(
-                      color: Color(0x0C9E3800),
+                      color: Colors.black.withOpacity(0.4),
                       blurRadius: 24,
-                      offset: Offset(0, 8),
+                      offset: const Offset(0, 8),
                     ),
                   ],
             ),

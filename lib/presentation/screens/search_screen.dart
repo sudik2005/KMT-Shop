@@ -18,8 +18,7 @@ class SearchScreen extends ConsumerStatefulWidget {
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
 
-  // Real store product search terms from Fake Store API
-  final List<String> _recentSearches = [
+  final List<String> _recentSearches = const [
     'Fjallraven',
     'Cotton Jacket',
     'Mens Casual',
@@ -68,9 +67,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -83,7 +82,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           title: const Text(
             'Search & Explore',
             style: TextStyle(
-              color: Color(0xFF2B2430),
+              color: Colors.white,
               fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
@@ -102,7 +101,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   children: [
                     const Icon(
                       Icons.search_rounded,
-                      color: Color(0xFFFF7A3C),
+                      color: Color(0xFFD4AF37),
                       size: 22,
                     ),
                     const SizedBox(width: 10),
@@ -112,12 +111,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                         decoration: const InputDecoration(
                           hintText: 'Search products by title or brand...',
                           hintStyle: TextStyle(
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFF8C8C9A),
                             fontSize: 14,
                           ),
                           border: InputBorder.none,
@@ -132,7 +131,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                         },
                         child: const Icon(
                           Icons.close_rounded,
-                          color: Color(0xFF6B6570),
+                          color: Color(0xFF8C8C9A),
                           size: 20,
                         ),
                       ),
@@ -149,14 +148,18 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                       'Filtered by: ',
                       style: TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF6B6570),
+                        color: Color(0xFF9E9EA8),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     LiquidGlassContainer(
                       borderRadius: 16,
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      color: const Color(0xFFFF7A3C).withOpacity(0.15),
+                      color: const Color(0xFFD4AF37).withOpacity(0.18),
+                      border: Border.all(
+                        color: const Color(0xFFD4AF37).withOpacity(0.5),
+                        width: 1.0,
+                      ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -165,7 +168,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFFF7A3C),
+                              color: Color(0xFFD4AF37),
                             ),
                           ),
                           const SizedBox(width: 6),
@@ -174,7 +177,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             child: const Icon(
                               Icons.close_rounded,
                               size: 14,
-                              color: Color(0xFFFF7A3C),
+                              color: Color(0xFFD4AF37),
                             ),
                           ),
                         ],
@@ -188,13 +191,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
               // Default Discovery View (when query is empty and no category filter)
               if (!isSearchingOrFiltering) ...[
-                // Recent Searches Section (Real Store Products)
+                // Recent Searches Section
                 const Text(
                   'Recent Searches',
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2B2430),
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -216,7 +219,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                           const Icon(
                             Icons.history_rounded,
                             size: 14,
-                            color: Color(0xFF6B6570),
+                            color: Color(0xFFD4AF37),
                           ),
                           const SizedBox(width: 6),
                           Text(
@@ -224,7 +227,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                             style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
-                              color: Color(0xFF2B2430),
+                              color: Colors.white,
                             ),
                           ),
                         ],
@@ -240,7 +243,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF2B2430),
+                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -268,15 +271,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                 Expanded(
                                   child: Container(
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE9E2)
-                                          .withOpacity(0.6),
+                                      color: const Color(0xFF22222E),
                                       borderRadius: BorderRadius.circular(16),
+                                      border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.2)),
                                     ),
                                     child: Center(
                                       child: Icon(
                                         _getCategoryIcon(cat),
                                         size: 42,
-                                        color: const Color(0xFFFF7A3C),
+                                        color: const Color(0xFFD4AF37),
                                       ),
                                     ),
                                   ),
@@ -292,7 +295,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
-                                          color: Color(0xFF2B2430),
+                                          color: Colors.white,
                                         ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
@@ -301,14 +304,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                     Container(
                                       width: 26,
                                       height: 26,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white.withOpacity(0.7),
+                                      decoration: const BoxDecoration(
+                                        color: Color(0xFF22222E),
                                         shape: BoxShape.circle,
                                       ),
                                       child: const Icon(
                                         Icons.arrow_forward_rounded,
                                         size: 14,
-                                        color: Color(0xFFFF7A3C),
+                                        color: Color(0xFFD4AF37),
                                       ),
                                     ),
                                   ],
@@ -328,15 +331,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               Expanded(
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: const Color(0xFFFF7A3C)
-                                        .withOpacity(0.12),
+                                    color: const Color(0xFFD4AF37).withOpacity(0.18),
                                     borderRadius: BorderRadius.circular(16),
+                                    border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.4)),
                                   ),
                                   child: const Center(
                                     child: Icon(
                                       Icons.grid_view_rounded,
                                       size: 42,
-                                      color: Color(0xFFFF7A3C),
+                                      color: Color(0xFFD4AF37),
                                     ),
                                   ),
                                 ),
@@ -351,20 +354,20 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: Color(0xFF2B2430),
+                                      color: Colors.white,
                                     ),
                                   ),
                                   Container(
                                     width: 26,
                                     height: 26,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withOpacity(0.7),
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFF22222E),
                                       shape: BoxShape.circle,
                                     ),
                                     child: const Icon(
                                       Icons.arrow_forward_rounded,
                                       size: 14,
-                                      color: Color(0xFFFF7A3C),
+                                      color: Color(0xFFD4AF37),
                                     ),
                                   ),
                                 ],
@@ -396,7 +399,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFF6B6570),
+                                color: Color(0xFF9E9EA8),
                                 letterSpacing: 1.2,
                               ),
                             ),
@@ -405,7 +408,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                               style: const TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                color: Color(0xFFFF7A3C),
+                                color: Color(0xFFD4AF37),
                               ),
                             ),
                           ],
@@ -420,7 +423,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                   const Icon(
                                     Icons.search_off_rounded,
                                     size: 48,
-                                    color: Color(0xFF6B6570),
+                                    color: Color(0xFF9E9EA8),
                                   ),
                                   const SizedBox(height: 12),
                                   Text(
@@ -430,7 +433,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                     style: const TextStyle(
                                       fontSize: 15,
                                       fontWeight: FontWeight.w600,
-                                      color: Color(0xFF2B2430),
+                                      color: Colors.white,
                                     ),
                                   ),
                                 ],
@@ -467,15 +470,15 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                       height: 64,
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFFFE9E2)
-                                            .withOpacity(0.5),
+                                        color: const Color(0xFF22222E),
                                         borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.2)),
                                       ),
                                       child: CachedNetworkImage(
                                         imageUrl: product.image,
                                         fit: BoxFit.contain,
                                         errorWidget: (_, __, ___) =>
-                                            const Icon(Icons.broken_image_rounded),
+                                            const Icon(Icons.broken_image_rounded, color: Color(0xFF8C8C9A)),
                                       ),
                                     ),
                                     const SizedBox(width: 12),
@@ -489,7 +492,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                             style: const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFF2B2430),
+                                              color: Colors.white,
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -500,7 +503,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                             style: const TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFFFF7A3C),
+                                              color: Color(0xFFD4AF37),
                                             ),
                                           ),
                                           const SizedBox(height: 4),
@@ -509,7 +512,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                             style: const TextStyle(
                                               fontSize: 15,
                                               fontWeight: FontWeight.w900,
-                                              color: Color(0xFF2B2430),
+                                              color: Colors.white,
                                             ),
                                           ),
                                         ],
@@ -532,11 +535,11 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                         width: 38,
                                         height: 38,
                                         decoration: BoxDecoration(
-                                          color: const Color(0xFFFF7A3C),
+                                          color: const Color(0xFFD4AF37),
                                           shape: BoxShape.circle,
                                           boxShadow: [
                                             BoxShadow(
-                                              color: const Color(0xFFFF7A3C)
+                                              color: const Color(0xFFD4AF37)
                                                   .withOpacity(0.4),
                                               blurRadius: 8,
                                               offset: const Offset(0, 4),
@@ -545,7 +548,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                                         ),
                                         child: const Icon(
                                           Icons.add_shopping_cart_rounded,
-                                          color: Colors.white,
+                                          color: Color(0xFF0F0F14),
                                           size: 18,
                                         ),
                                       ),

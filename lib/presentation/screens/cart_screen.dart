@@ -15,19 +15,19 @@ class CartScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        backgroundColor: const Color(0xFFFFF8F6),
+        backgroundColor: const Color(0xFF14141E),
         title: const Text(
           'Clear Shopping Cart?',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2B2430)),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         content: const Text(
           'Are you sure you want to remove all items from your cart? This action cannot be undone.',
-          style: TextStyle(color: Color(0xFF6B6570), height: 1.4),
+          style: TextStyle(color: Color(0xFF9E9EA8), height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF6B6570))),
+            child: const Text('Cancel', style: TextStyle(color: Color(0xFF9E9EA8))),
           ),
           ElevatedButton(
             onPressed: () {
@@ -35,7 +35,7 @@ class CartScreen extends ConsumerWidget {
               Navigator.of(ctx).pop();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFBA1A1A),
+              backgroundColor: const Color(0xFFFF6B6B),
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -52,14 +52,14 @@ class CartScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        backgroundColor: const Color(0xFFFFF8F6),
+        backgroundColor: const Color(0xFF14141E),
         title: Row(
           children: const [
-            Icon(Icons.check_circle_outline_rounded, color: Color(0xFF7DAC81), size: 28),
+            Icon(Icons.check_circle_outline_rounded, color: Color(0xFFD4AF37), size: 28),
             SizedBox(width: 10),
             Text(
               'Confirm Order',
-              style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2B2430)),
+              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
             ),
           ],
         ),
@@ -69,7 +69,7 @@ class CartScreen extends ConsumerWidget {
           children: [
             const Text(
               'Thank you for shopping with KMT Shop!',
-              style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2B2430)),
+              style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
             ),
             const SizedBox(height: 8),
             Text(
@@ -77,20 +77,20 @@ class CartScreen extends ConsumerWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w900,
-                color: Color(0xFFFF7A3C),
+                color: Color(0xFFD4AF37),
               ),
             ),
             const SizedBox(height: 12),
             const Text(
               'This is a simulated checkout process. Clicking confirm will place your order and reset your cart.',
-              style: TextStyle(fontSize: 13, color: Color(0xFF6B6570), height: 1.4),
+              style: TextStyle(fontSize: 13, color: Color(0xFF9E9EA8), height: 1.4),
             ),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF6B6570))),
+            child: const Text('Cancel', style: TextStyle(color: Color(0xFF9E9EA8))),
           ),
           ElevatedButton(
             onPressed: () {
@@ -102,12 +102,12 @@ class CartScreen extends ConsumerWidget {
                 title: 'ORDER CONFIRMED',
                 message: 'Order placed successfully! Thank you.',
                 icon: Icons.check_circle_rounded,
-                iconColor: const Color(0xFF7DAC81),
+                iconColor: const Color(0xFFD4AF37),
               );
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFFF7A3C),
-              foregroundColor: Colors.white,
+              backgroundColor: const Color(0xFFD4AF37),
+              foregroundColor: const Color(0xFF0F0F14),
               elevation: 4,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             ),
@@ -129,9 +129,9 @@ class CartScreen extends ConsumerWidget {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -156,7 +156,7 @@ class CartScreen extends ConsumerWidget {
               child: const Center(
                 child: Icon(
                   Icons.arrow_back_ios_new_rounded,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                   size: 18,
                 ),
               ),
@@ -165,7 +165,7 @@ class CartScreen extends ConsumerWidget {
           title: const Text(
             'Shopping Cart',
             style: TextStyle(
-              color: Color(0xFF2B2430),
+              color: Colors.white,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -177,11 +177,11 @@ class CartScreen extends ConsumerWidget {
                 child: TextButton.icon(
                   onPressed: () => _showClearCartDialog(context, ref),
                   icon: const Icon(Icons.delete_outline_rounded,
-                      size: 18, color: Color(0xFFBA1A1A)),
+                      size: 18, color: Color(0xFFFF6B6B)),
                   label: const Text(
                     'Clear All',
                     style: TextStyle(
-                      color: Color(0xFFBA1A1A),
+                      color: Color(0xFFFF6B6B),
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
                     ),
@@ -203,7 +203,7 @@ class CartScreen extends ConsumerWidget {
                         child: const Icon(
                           Icons.shopping_bag_outlined,
                           size: 64,
-                          color: Color(0xFFFF7A3C),
+                          color: Color(0xFFD4AF37),
                         ),
                       ),
                       const SizedBox(height: 24),
@@ -212,7 +212,7 @@ class CartScreen extends ConsumerWidget {
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFF2B2430),
+                          color: Colors.white,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -220,7 +220,7 @@ class CartScreen extends ConsumerWidget {
                         'Looks like you haven\'t added anything to your cart yet.',
                         style: TextStyle(
                           fontSize: 14,
-                          color: Color(0xFF6B6570),
+                          color: Color(0xFF9E9EA8),
                           height: 1.4,
                         ),
                         textAlign: TextAlign.center,
@@ -237,8 +237,8 @@ class CartScreen extends ConsumerWidget {
                         icon: const Icon(Icons.explore_outlined, size: 18),
                         label: const Text('Browse Products'),
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFF7A3C),
-                          foregroundColor: Colors.white,
+                          backgroundColor: const Color(0xFFD4AF37),
+                          foregroundColor: const Color(0xFF0F0F14),
                           padding: const EdgeInsets.symmetric(
                               horizontal: 24, vertical: 12),
                           shape: RoundedRectangleBorder(
@@ -275,17 +275,17 @@ class CartScreen extends ConsumerWidget {
                                     height: 80,
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFFFE9E2).withOpacity(0.5),
+                                      color: const Color(0xFF22222E),
                                       borderRadius: BorderRadius.circular(16),
                                       border: Border.all(
-                                          color: Colors.white.withOpacity(0.5)),
+                                          color: const Color(0xFFD4AF37).withOpacity(0.2)),
                                     ),
                                     child: CachedNetworkImage(
                                       imageUrl: product.image,
                                       fit: BoxFit.contain,
                                       errorWidget: (_, __, ___) => const Icon(
                                         Icons.broken_image_rounded,
-                                        color: Color(0xFF8C7167),
+                                        color: Color(0xFF8C8C9A),
                                       ),
                                     ),
                                   ),
@@ -303,7 +303,7 @@ class CartScreen extends ConsumerWidget {
                                             style: const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
-                                              color: Color(0xFF2B2430),
+                                              color: Colors.white,
                                             ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
@@ -315,7 +315,7 @@ class CartScreen extends ConsumerWidget {
                                           style: const TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.bold,
-                                            color: Color(0xFFFF7A3C),
+                                            color: Color(0xFFD4AF37),
                                             letterSpacing: 0.8,
                                           ),
                                         ),
@@ -329,7 +329,7 @@ class CartScreen extends ConsumerWidget {
                                               style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.w800,
-                                                color: Color(0xFF2B2430),
+                                                color: Colors.white,
                                               ),
                                             ),
                                             // Stepper Controls
@@ -371,7 +371,7 @@ class CartScreen extends ConsumerWidget {
                                     padding: const EdgeInsets.all(4),
                                     child: const Icon(
                                       Icons.close_rounded,
-                                      color: Color(0xFF8C7167),
+                                      color: Color(0xFF8C8C9A),
                                       size: 18,
                                     ),
                                   ),
@@ -392,7 +392,7 @@ class CartScreen extends ConsumerWidget {
                       padding: const EdgeInsets.all(20),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFFA43D00).withOpacity(0.1),
+                          color: Colors.black.withOpacity(0.4),
                           blurRadius: 24,
                           offset: const Offset(0, 8),
                         ),
@@ -405,7 +405,7 @@ class CartScreen extends ConsumerWidget {
                               const Text(
                                 'Subtotal',
                                 style: TextStyle(
-                                  color: Color(0xFF6B6570),
+                                  color: Color(0xFF9E9EA8),
                                   fontSize: 14,
                                 ),
                               ),
@@ -414,7 +414,7 @@ class CartScreen extends ConsumerWidget {
                                 style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF2B2430),
+                                  color: Colors.white,
                                 ),
                               ),
                             ],
@@ -426,7 +426,7 @@ class CartScreen extends ConsumerWidget {
                               Text(
                                 'Shipping',
                                 style: TextStyle(
-                                  color: Color(0xFF6B6570),
+                                  color: Color(0xFF9E9EA8),
                                   fontSize: 14,
                                 ),
                               ),
@@ -435,7 +435,7 @@ class CartScreen extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF7DAC81),
+                                  color: Color(0xFFD4AF37),
                                 ),
                               ),
                             ],
@@ -444,7 +444,7 @@ class CartScreen extends ConsumerWidget {
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             child: Divider(
                               height: 1,
-                              color: const Color(0xFFDFC0B4).withOpacity(0.5),
+                              color: const Color(0xFFD4AF37).withOpacity(0.3),
                             ),
                           ),
                           Row(
@@ -455,7 +455,7 @@ class CartScreen extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
-                                  color: Color(0xFF2B2430),
+                                  color: Colors.white,
                                 ),
                               ),
                               Text(
@@ -463,7 +463,7 @@ class CartScreen extends ConsumerWidget {
                                 style: const TextStyle(
                                   fontSize: 22,
                                   fontWeight: FontWeight.w900,
-                                  color: Color(0xFFFF7A3C),
+                                  color: Color(0xFFD4AF37),
                                 ),
                               ),
                             ],
@@ -478,11 +478,11 @@ class CartScreen extends ConsumerWidget {
                               onPressed: () => _showSimulatedCheckoutDialog(
                                   context, ref, total),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: const Color(0xFFFF7A3C),
-                                foregroundColor: Colors.white,
+                                backgroundColor: const Color(0xFFD4AF37),
+                                foregroundColor: const Color(0xFF0F0F14),
                                 elevation: 8,
                                 shadowColor:
-                                    const Color(0xFFFF7A3C).withOpacity(0.4),
+                                    const Color(0xFFD4AF37).withOpacity(0.4),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(30),
                                 ),

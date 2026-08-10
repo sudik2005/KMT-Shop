@@ -7,7 +7,7 @@ class LiquidToast {
     required String message,
     String? title,
     IconData icon = Icons.check_circle_rounded,
-    Color iconColor = const Color(0xFFFF7A3C),
+    Color iconColor = const Color(0xFFD4AF37),
     Duration duration = const Duration(milliseconds: 1800),
     VoidCallback? onAction,
     String? actionLabel,
@@ -26,11 +26,15 @@ class LiquidToast {
         content: LiquidGlassContainer(
           borderRadius: 24,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          color: Colors.white.withOpacity(0.92),
+          color: const Color(0xFF161620).withOpacity(0.95),
+          border: Border.all(
+            color: const Color(0xFFD4AF37).withOpacity(0.4),
+            width: 1.0,
+          ),
           blur: 24,
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFA43D00).withOpacity(0.12),
+              color: Colors.black.withOpacity(0.5),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -40,7 +44,7 @@ class LiquidToast {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: iconColor.withOpacity(0.12),
+                  color: iconColor.withOpacity(0.15),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -61,7 +65,7 @@ class LiquidToast {
                         style: const TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
-                          color: Color(0xFFFF7A3C),
+                          color: Color(0xFFD4AF37),
                           letterSpacing: 0.8,
                         ),
                       ),
@@ -72,7 +76,7 @@ class LiquidToast {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: Color(0xFF2B2430),
+                        color: Colors.white,
                       ),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
@@ -91,7 +95,7 @@ class LiquidToast {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 12, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFF7A3C),
+                      color: const Color(0xFFD4AF37),
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Text(
@@ -99,7 +103,7 @@ class LiquidToast {
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: Color(0xFF0F0F14),
                       ),
                     ),
                   ),

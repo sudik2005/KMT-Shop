@@ -11,19 +11,19 @@ class ProfileScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        backgroundColor: const Color(0xFFFFF8F6),
+        backgroundColor: const Color(0xFF14141E),
         title: const Text(
           'Log Out?',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2B2430)),
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
         content: const Text(
           'Are you sure you want to log out of your session? You will need to log in again to access your account.',
-          style: TextStyle(color: Color(0xFF6B6570), height: 1.4),
+          style: TextStyle(color: Color(0xFF9E9EA8), height: 1.4),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF6B6570))),
+            child: const Text('Cancel', style: TextStyle(color: Color(0xFF9E9EA8))),
           ),
           ElevatedButton(
             onPressed: () {
@@ -31,7 +31,7 @@ class ProfileScreen extends ConsumerWidget {
               ref.read(authProvider.notifier).logout();
             },
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xFFBA1A1A),
+              backgroundColor: const Color(0xFFFF6B6B),
               foregroundColor: Colors.white,
               elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -52,7 +52,8 @@ class ProfileScreen extends ConsumerWidget {
         child: LiquidGlassContainer(
           borderRadius: 28,
           padding: const EdgeInsets.all(24),
-          color: Colors.white.withOpacity(0.9),
+          color: const Color(0xFF14141E).withOpacity(0.95),
+          border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.4)),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +63,7 @@ class ProfileScreen extends ConsumerWidget {
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
-                  color: Color(0xFF2B2430),
+                  color: Colors.white,
                 ),
               ),
               const SizedBox(height: 12),
@@ -70,7 +71,7 @@ class ProfileScreen extends ConsumerWidget {
                 detail,
                 style: const TextStyle(
                   fontSize: 15,
-                  color: Color(0xFF6B6570),
+                  color: Color(0xFF9E9EA8),
                   height: 1.4,
                 ),
               ),
@@ -80,8 +81,8 @@ class ProfileScreen extends ConsumerWidget {
                 child: ElevatedButton(
                   onPressed: () => Navigator.of(ctx).pop(),
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFFF7A3C),
-                    foregroundColor: Colors.white,
+                    backgroundColor: const Color(0xFFD4AF37),
+                    foregroundColor: const Color(0xFF0F0F14),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -120,9 +121,9 @@ class ProfileScreen extends ConsumerWidget {
           center: Alignment(-1.0, -1.0),
           radius: 1.6,
           colors: [
-            Color(0xFFFDEBD8),
-            Color(0xFFFFF8F6),
-            Color(0xFFE3EFFB),
+            Color(0xFF0F0F16),
+            Color(0xFF14141E),
+            Color(0xFF0A0A0D),
           ],
           stops: [0.0, 0.5, 1.0],
         ),
@@ -135,7 +136,7 @@ class ProfileScreen extends ConsumerWidget {
           title: const Text(
             'Profile',
             style: TextStyle(
-              color: Color(0xFF2B2430),
+              color: Colors.white,
               fontSize: 20,
               fontWeight: FontWeight.bold,
             ),
@@ -156,14 +157,14 @@ class ProfileScreen extends ConsumerWidget {
                         padding: const EdgeInsets.all(4),
                         child: CircleAvatar(
                           radius: 46,
-                          backgroundColor: const Color(0xFFFFE9E2),
+                          backgroundColor: const Color(0xFF1E1E2A),
                           child: Text(
                             nameInitial,
                             style: const TextStyle(
                               fontFamily: 'serif',
                               fontSize: 38,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xFFFF7A3C),
+                              color: Color(0xFFD4AF37),
                             ),
                           ),
                         ),
@@ -176,11 +177,11 @@ class ProfileScreen extends ConsumerWidget {
                           width: 32,
                           height: 32,
                           decoration: BoxDecoration(
-                            color: const Color(0xFFFF7A3C),
+                            color: const Color(0xFFD4AF37),
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFFF7A3C).withOpacity(0.4),
+                                color: const Color(0xFFD4AF37).withOpacity(0.4),
                                 blurRadius: 8,
                                 offset: const Offset(0, 4),
                               ),
@@ -188,7 +189,7 @@ class ProfileScreen extends ConsumerWidget {
                           ),
                           child: const Icon(
                             Icons.edit_rounded,
-                            color: Colors.white,
+                            color: Color(0xFF0F0F14),
                             size: 16,
                           ),
                         ),
@@ -203,7 +204,7 @@ class ProfileScreen extends ConsumerWidget {
                     style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF2B2430),
+                      color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -211,7 +212,7 @@ class ProfileScreen extends ConsumerWidget {
                     email,
                     style: const TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                   ),
                 ],
@@ -279,9 +280,9 @@ class ProfileScreen extends ConsumerWidget {
               LiquidGlassContainer(
                 borderRadius: 20,
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                color: const Color(0xFFFFDAD6).withOpacity(0.5),
+                color: const Color(0xFF2A1A1A).withOpacity(0.8),
                 border: Border.all(
-                  color: const Color(0xFFBA1A1A).withOpacity(0.3),
+                  color: const Color(0xFFFF6B6B).withOpacity(0.4),
                 ),
                 onTap: () => _showLogoutConfirmation(context, ref),
                 child: Row(
@@ -290,12 +291,12 @@ class ProfileScreen extends ConsumerWidget {
                       width: 38,
                       height: 38,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFFFDAD6),
+                        color: Color(0xFF381C1C),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.logout_rounded,
-                        color: Color(0xFFBA1A1A),
+                        color: Color(0xFFFF6B6B),
                         size: 20,
                       ),
                     ),
@@ -305,7 +306,7 @@ class ProfileScreen extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFFBA1A1A),
+                        color: Color(0xFFFF6B6B),
                       ),
                     ),
                   ],
@@ -334,13 +335,13 @@ class ProfileScreen extends ConsumerWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: const Color(0xFFFFE9E2).withOpacity(0.5),
+              color: const Color(0xFF22222E),
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withOpacity(0.6)),
+              border: Border.all(color: const Color(0xFFD4AF37).withOpacity(0.25)),
             ),
             child: Icon(
               icon,
-              color: const Color(0xFF584239),
+              color: const Color(0xFFD4AF37),
               size: 20,
             ),
           ),
@@ -354,7 +355,7 @@ class ProfileScreen extends ConsumerWidget {
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF2B2430),
+                    color: Colors.white,
                   ),
                 ),
                 if (subtitle != null && subtitle.isNotEmpty) ...[
@@ -363,7 +364,7 @@ class ProfileScreen extends ConsumerWidget {
                     subtitle,
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF6B6570),
+                      color: Color(0xFF9E9EA8),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -374,7 +375,7 @@ class ProfileScreen extends ConsumerWidget {
           ),
           const Icon(
             Icons.chevron_right_rounded,
-            color: Color(0xFF6B6570),
+            color: Color(0xFF9E9EA8),
             size: 22,
           ),
         ],

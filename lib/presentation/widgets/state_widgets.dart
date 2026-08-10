@@ -15,14 +15,14 @@ class LoadingView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           const CircularProgressIndicator(
-            color: Color(0xFF0F172A),
+            color: Color(0xFFD4AF37),
             strokeWidth: 2.5,
           ),
           const SizedBox(height: 16),
           Text(
             message,
             style: const TextStyle(
-              color: Color(0xFF64748B),
+              color: Color(0xFF9E9EA8),
               fontSize: 14,
               fontWeight: FontWeight.w500,
             ),
@@ -58,13 +58,13 @@ class EmptyView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
-                color: Color(0xFFF1F5F9),
+                color: Color(0xFF1E1E28),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
                 size: 48,
-                color: const Color(0xFF94A3B8),
+                color: const Color(0xFFD4AF37),
               ),
             ),
             const SizedBox(height: 20),
@@ -73,7 +73,7 @@ class EmptyView extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0F172A),
+                color: Colors.white,
               ),
               textAlign: TextAlign.center,
             ),
@@ -82,7 +82,7 @@ class EmptyView extends StatelessWidget {
               message,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF64748B),
+                color: Color(0xFF9E9EA8),
                 height: 1.4,
               ),
               textAlign: TextAlign.center,
@@ -121,13 +121,13 @@ class ErrorView extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: const BoxDecoration(
-                color: Color(0xFFFEE2E2),
+                color: Color(0xFF2A1A1A),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
                 Icons.wifi_off_rounded,
                 size: 44,
-                color: Color(0xFFEF4444),
+                color: Color(0xFFFF6B6B),
               ),
             ),
             const SizedBox(height: 20),
@@ -136,7 +136,7 @@ class ErrorView extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w700,
-                color: Color(0xFF0F172A),
+                color: Colors.white,
               ),
             ),
             const SizedBox(height: 8),
@@ -144,7 +144,7 @@ class ErrorView extends StatelessWidget {
               errorMessage,
               style: const TextStyle(
                 fontSize: 14,
-                color: Color(0xFF64748B),
+                color: Color(0xFF9E9EA8),
                 height: 1.4,
               ),
               textAlign: TextAlign.center,
@@ -155,8 +155,8 @@ class ErrorView extends StatelessWidget {
               icon: const Icon(Icons.refresh_rounded, size: 18),
               label: const Text('Try Again'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF0F172A),
-                foregroundColor: Colors.white,
+                backgroundColor: const Color(0xFFD4AF37),
+                foregroundColor: const Color(0xFF0F0F14),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
